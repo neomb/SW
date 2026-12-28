@@ -7,6 +7,12 @@
     <title>Service Worker</title>
 
     <style>
+        :root {
+            --bg: #0d1117;
+            --primary: #f0f6fc;
+            --secondary: #9198a1;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -22,7 +28,8 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background-color: #0b0b0b;
+            background-color: var(--bg);
+            color: var(--primary);
 
             padding: 1rem;
         }
@@ -33,7 +40,7 @@
         }
 
         .section {
-            background-color: rgb(239, 239, 239);
+            border: 1px solid #3d444d;
             font-size: 14px;
             margin-bottom: 1rem;
             user-select: none;
@@ -43,7 +50,7 @@
 
         .playlist-header {
             margin-bottom: .5rem;
-            border-bottom: 1px solid rgb(233, 229, 229);
+            border-bottom: 1px solid #3d444d;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -97,17 +104,17 @@
             font-weight: 400;
             line-height: 1.5;
 
-            border-radius: .5rem;
+            border-radius: .375rem;
+            border: 1px solid #3d444d;
+            border: none;
+
             cursor: pointer;
             user-select: none;
 
             background: none;
-            border: none;
             color: var(--secondary);
 
             transition: all .2s ease;
-
-            /* border: 1px solid crimson; */
         }
 
         .icon {
@@ -141,13 +148,11 @@
         #download-btn,
         #play-btn,
         #forward-btn,
-        #backward-btn {
+        #backward-btn,
+        #menu-btn {
             width: 32px;
             height: 32px;
             min-height: 32px;
-            border-radius: .25rem;
-
-            /* border: 1px solid orange; */
         }
 
         .slider {
@@ -161,24 +166,24 @@
         }
 
         .slider::-moz-range-track {
-            background-color: #c1c2c3;
+            background-color: var(--primary);
             height: 4px;
             border-radius: 4px;
         }
 
         .slider::-moz-range-progress {
-            background-color: #0b0b0b;
+            background-color: #3d444d;
             height: 4px;
             border-radius: 4px;
         }
 
         .slider::-moz-range-thumb {
             border: none;
-            background-color: #0b0b0b;
-            /* border-radius: 50%;
+            background-color: #3d444d
+                /* border-radius: 50%;
             width: 13px;
             height: 13px; */
-            opacity: 0;
+                opacity: 0;
         }
 
         .slider:not(:disabled):hover::-moz-range-thumb {
@@ -211,11 +216,13 @@
         .player {
             display: inline-flex;
             align-items: center;
-
             gap: .5rem;
-            background-color: rgb(241, 243, 244);
-            border-radius: 2rem;
-            height: 54px;
+
+            background-color: #010409;
+
+            border: 1px solid #3d444d;
+            border-radius: .5rem;
+            height: 64px;
             user-select: none;
             margin-bottom: 1rem;
             padding: 1rem;
@@ -273,11 +280,11 @@
             }
 
             .playlist-item:hover {
-                background-color: #e5e5e5;
+                background-color: #1e232a;
             }
 
             .playlist-item:active {
-                background-color: #f5f5f5;
+                background-color: #22272f;
             }
 
             .playlist-item .playlist-item-number {
@@ -308,7 +315,7 @@
 
             .playlist-item .playlist-item-info .playlist-item-artist {
                 font-size: 12px;
-                color: #595959;
+                color: var(--secondary);
             }
 
             .playlist-item>div {
@@ -448,11 +455,20 @@
             </div>
 
             <!-- Download btn -->
-            <button id="download-btn" class="btn-icon" type="button" title="Descargar">
-                <!-- Download icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium download-icon">
+            <!-- <button id="download-btn" class="btn" type="button" title="Descargar"> -->
+            <!-- Download icon -->
+            <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium download-icon">
                     <path fill="currentColor"
                         d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z" />
+                </svg> Descargar -->
+            <!-- </button> -->
+
+            <button id="menu-btn" class="btn-icon">
+                <!-- Ellipsis vertical -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium">
+                    <path fill="currentColor"
+                        d="M320 208C289.1 208 264 182.9 264 152C264 121.1 289.1 96 320 96C350.9 96 376 121.1 376 152C376 182.9 350.9 208 320 208zM320 432C350.9 432 376 457.1 376 488C376 518.9 350.9 544 320 544C289.1 544 264 518.9 264 488C264 457.1 289.1 432 320 432zM376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320z">
+                    </path>
                 </svg>
             </button>
 
@@ -470,6 +486,11 @@
 
         const audioRemainingTimeEl = document.getElementById("audio-remaining-time");
 
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // console.log(audioElement.currentSrc, audioElement.networkState, audioElement.error);
+        });
+
         audioElement.addEventListener("timeupdate", () => {
 
             const remainingTime = Math.max(0, audioElement.duration - audioElement.currentTime);
@@ -483,8 +504,6 @@
         const pauseIcon = playBtn?.querySelector(".pause-icon");
 
         let isPlaying = false;
-
-
 
         playBtn.addEventListener("click", () => {
 
@@ -547,11 +566,6 @@
             audioElement.pause();
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
-
-            // console.log(audioElement.currentSrc, audioElement.networkState, audioElement.error);
-        });
-
         function getDurationParts(totalSeconds) {
 
             if (!Number.isFinite(totalSeconds) || totalSeconds < 0) {
@@ -600,7 +614,7 @@
 
     </script>
 
-    <script src="./app.js"></script>
+    <!-- <script src="./app.js"></script> -->
 
 </body>
 
