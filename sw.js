@@ -6,6 +6,8 @@ self.addEventListener("fetch", (event) => {
     // Debe coincidir con el nombre del MP3
     if (!url.pathname.endsWith(".m4a")) return;
 
+    console.log("Pasamos la condición endswith");
+
     event.respondWith((async () => {
         const cache = await caches.open(NOMBRE_CACHE);
         const copia = await cache.match(event.request);
