@@ -4,7 +4,7 @@ self.addEventListener("fetch", (event) => {
     const url = new URL(event.request.url);
 
     // Debe coincidir con el nombre del MP3
-    if (!url.pathname.endsWith("/.m4a")) return;
+    if (!url.pathname.endsWith(".m4a")) return;
 
     event.respondWith((async () => {
         const cache = await caches.open(NOMBRE_CACHE);
