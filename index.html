@@ -36,7 +36,7 @@
 
         .main {
             width: 100%;
-            max-width: 424px;
+            max-width: 400px;
         }
 
         .section {
@@ -228,6 +228,7 @@
             user-select: none;
             margin-bottom: 1rem;
             padding: 1rem;
+
             position: relative;
         }
 
@@ -334,7 +335,6 @@
                 border: 1px solid #3d444d;
                 /* display: flex; */
                 flex-direction: column;
-                justify-content: left;
                 z-index: 999999;
                 overflow: hidden;
 
@@ -545,41 +545,22 @@
 
         </section>
 
-        <!-- <audio
+        <!--<audio
             src="https://neobte.github.io/audio-repo/playlists/my_playlist/Justin%20Hurwitz%20-%20Fletcher's%20Song%20In%20Club.m4a"
-            controls contextmenu></audio> -->
+            controls contextmenu></audio>-->
 
     </main>
 
     <script>
 
-        const menuBtn = document.getElementById("menu-btn");
-        const menu = document.getElementById("menu");
-
-        const menuDownloadBtn = document.getElementById("menu-download-btn");
-
-        menuDownloadBtn.addEventListener("click", () => {
-            menu.style.display = "none";
-        });
-
-        menuBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            menu.style.display = "flex";
-        });
-
-        // close when clicking outside
-        document.addEventListener("click", () => {
-            menu.style.display = "none";
-        });
-
-        // prevent closing when clicking inside menu
-        menu.addEventListener("click", (e) => {
-            e.stopPropagation();
-        });
-
         'use strict';
 
-        const audioUrl = "https://neobte.github.io/audio-repo/playlists/my_playlist/Justin%20Hurwitz%20-%20Fletcher's%20Song%20In%20Club.m4a";
+        const mediaPath = "https://neobte.github.io/audio-repo/playlists/my_playlist";
+
+        // Ya esta codificado el componente
+        const trackTitle = "Justin%20Hurwitz%20-%20Fletcher's%20Song%20In%20Club.m4a";
+
+        const audioUrl = `${mediaPath}/${trackTitle}`;
 
         const audioElement = new Audio(audioUrl);
 
@@ -587,14 +568,11 @@
 
         document.addEventListener("DOMContentLoaded", () => {
 
-            // console.log(audioElement.currentSrc, audioElement.networkState, audioElement.error);
         });
 
         audioElement.addEventListener("timeupdate", () => {
-
             const remainingTime = Math.max(0, audioElement.duration - audioElement.currentTime);
             audioRemainingTimeEl.textContent = `-${formatDuration(remainingTime)}`;
-
         });
 
         const playBtn = document.getElementById("play-btn");
@@ -613,6 +591,105 @@
             }
 
         });
+
+
+        // Download audio
+        const menuBtn = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu");
+
+        const menuDownloadBtn = document.getElementById("menu-download-btn");
+
+        menuDownloadBtn.addEventListener("click", async () => {
+
+            menu.style.display = "none";
+
+            try {
+                const response = await fetch(audioUrl, {
+                    "credentials": "omit",
+                    "headers": {
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0",
+                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                        "Accept-Language": "es-AR,es;q=0.9,en-US;q=0.8,en;q=0.7",
+                        "Sec-GPC": "1",
+                        "Upgrade-Insecure-Requests": "1",
+                        "Sec-Fetch-Dest": "document",
+                        "Sec-Fetch-Mode": "navigate",
+                        "Sec-Fetch-Site": "none",
+                        "Sec-Fetch-User": "?1",
+                        "Priority": "u=0, i",
+                        "Pragma": "no-cache",
+                        "Cache-Control": "no-cache"
+                    },
+                    "method": "GET",
+                    "mode": "cors"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server blocked download or file unavailable");
+                }
+
+                const contentType = response.headers.get("content-type");
+
+                if (
+                    !contentType ||
+                    (
+                        !contentType.toLowerCase().startsWith("audio/") &&
+                        !contentType.toLowerCase().startsWith("video/")
+                    )
+                ) {
+                    throw new Error("Invalid audio/video response");
+                }
+
+                // Convert to blob
+                const blob = await response.blob();
+
+                if (blob.size === 0) {
+                    throw new Error("Empty download");
+                }
+
+                saveBlobToDeviceDownloads(blob, trackTitle);
+
+            } catch (error) {
+                console.log(error.message);
+                alert("Download failed");
+            }
+
+        });
+
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            menu.style.display = "flex";
+        });
+
+        // close when clicking outside
+        document.addEventListener("click", () => {
+            menu.style.display = "none";
+        });
+
+        // prevent closing when clicking inside menu
+        menu.addEventListener("click", (e) => {
+            e.stopPropagation();
+        });
+
+        function saveBlobToDeviceDownloads(blob, title) {
+
+            try {
+
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = title;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+            } catch (error) {
+                console.error("Failed to save file to downloads", error);
+            }
+        }
 
         // UI
         function updatePlayPauseButton() {
