@@ -11,6 +11,7 @@
             --bg: #0d1117;
             --primary: #f0f6fc;
             --secondary: #9198a1;
+            --accent: rgb(68, 147, 248);
         }
 
         * {
@@ -214,6 +215,7 @@
         }
 
         .player {
+            width: 100%;
             display: inline-flex;
             align-items: center;
             gap: .5rem;
@@ -275,7 +277,7 @@
                 display: grid;
                 grid-template-columns: 4ch minmax(0, 1fr) 5ch;
                 align-items: center;
-                padding: .625rem 1rem;
+                padding: .5rem 1rem;
                 gap: .5rem;
                 cursor: pointer;
                 /* border-radius: .25rem; */
@@ -292,7 +294,6 @@
             .playlist-item .playlist-item-number {
                 text-align: center;
                 font-variant-numeric: tabular-nums;
-                font-weight: 600;
             }
 
             .playlist-item .playlist-item-info {
@@ -300,7 +301,6 @@
             }
 
             .playlist-item .playlist-item-info .playlist-item-title {
-                font-weight: 500;
                 font-size: 1rem;
             }
 
@@ -388,7 +388,13 @@
                     </div>
                     <div class="playlist-item-duration">3:43</div>
                 </li>
-                <li class="playlist-item">
+
+                <style>
+                    .playlist-item.is-selected .playlist-item-title {
+                        color: var(--accent);
+                    }
+                </style>
+                <li class="playlist-item is-selected">
                     <div class="playlist-item-number">3</div>
                     <div class="playlist-item-info">
                         <div class="playlist-item-title">A Fifth Of Beethoven</div>
