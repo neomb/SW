@@ -24,7 +24,7 @@
             min-height: 100vh;
             /* background: #f2f0eb; */
             font-family: Arial, sans-serif;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-family: system-ui, sans-serif;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -59,7 +59,7 @@
         }
 
         /* Button */
-        .btn {
+        .button {
             display: inline-flex;
             justify-content: center;
             align-items: center;
@@ -88,7 +88,7 @@
             transition: all .2s ease;
         }
 
-        .btn-icon {
+        .button-icon {
             display: inline-flex;
             justify-content: center;
             align-items: center;
@@ -145,12 +145,11 @@
             gap: .25rem;
         }
 
-        #volume-btn,
-        #download-btn,
-        #play-btn,
-        #forward-btn,
-        #backward-btn,
-        #menu-btn {
+        #volume-button,
+        #play-button,
+        #forward-button,
+        #backward-button,
+        #menu-button {
             width: 32px;
             height: 32px;
             min-height: 32px;
@@ -264,12 +263,13 @@
     <main class="main">
 
         <style>
-            .playlist {
+            .playlist-items {
                 list-style: none;
                 overflow: auto;
                 scrollbar-width: thin;
                 height: 100%;
-                max-height: 354px;
+                max-height: 312px;
+                max-height: 308px;
                 padding-block: 1rem;
             }
 
@@ -280,7 +280,10 @@
                 padding: .5rem 1rem;
                 gap: .5rem;
                 cursor: pointer;
-                /* border-radius: .25rem; */
+            }
+
+            .playlist-item.is-selected .playlist-item-title {
+                color: var(--accent);
             }
 
             .playlist-item:hover {
@@ -371,8 +374,8 @@
                 </div>
             </div>
 
-            <ul class="playlist">
-                <li class="playlist-item">
+            <ul class="playlist-items">
+                <li class="playlist-item is-selected">
                     <div class="playlist-item-number">1</div>
                     <div class="playlist-item-info">
                         <div class="playlist-item-title">Fletcher's Song In Club</div>
@@ -388,13 +391,7 @@
                     </div>
                     <div class="playlist-item-duration">3:43</div>
                 </li>
-
-                <style>
-                    .playlist-item.is-selected .playlist-item-title {
-                        color: var(--accent);
-                    }
-                </style>
-                <li class="playlist-item is-selected">
+                <li class="playlist-item">
                     <div class="playlist-item-number">3</div>
                     <div class="playlist-item-info">
                         <div class="playlist-item-title">A Fifth Of Beethoven</div>
@@ -418,6 +415,14 @@
                     </div>
                     <div class="playlist-item-duration">5:30</div>
                 </li>
+                <li class="playlist-item">
+                    <div class="playlist-item-number">5</div>
+                    <div class="playlist-item-info">
+                        <div class="playlist-item-title">Sin Disfraz</div>
+                        <div class="playlist-item-artist">Virus</div>
+                    </div>
+                    <div class="playlist-item-duration">5:30</div>
+                </li>
             </ul>
 
         </section>
@@ -425,8 +430,8 @@
         <!-- Player 1 -->
         <section class="player">
 
-            <!-- Backward btn -->
-            <button id="backward-btn" class="btn-icon" type="button" title="Anterior">
+            <!-- Backward button -->
+            <button id="backward-button" class="button-icon" type="button" title="Anterior">
                 <!-- Backward-step icon -->
                 <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium">
                     <path fill="currentColor"
@@ -438,8 +443,8 @@
                 </svg>
             </button>
 
-            <!-- Forward btn -->
-            <button id="forward-btn" class="btn-icon" type="button" title="Siguiente">
+            <!-- Forward button -->
+            <button id="forward-button" class="button-icon" type="button" title="Siguiente">
                 <!-- Forward-step icon-->
                 <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium">
                     <path fill="currentColor"
@@ -453,8 +458,8 @@
 
             <!-- Progress control -->
             <div class="progress-control">
-                <!-- Play/pause btn -->
-                <button id="play-btn" class="btn-icon" type="button" title="Reproducir" aria-label="Reproducir"
+                <!-- Play/pause button -->
+                <button id="play-button" class="button-icon" type="button" title="Reproducir" aria-label="Reproducir"
                     aria-pressed="false" data-playing="false">
                     <!-- Play icon -->
                     <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium play-icon">
@@ -471,11 +476,8 @@
                             d="M176 128C167.2 128 160 135.2 160 144L160 496C160 504.8 167.2 512 176 512L240 512C248.8 512 256 504.8 256 496L256 144C256 135.2 248.8 128 240 128L176 128zM128 144C128 117.5 149.5 96 176 96L240 96C266.5 96 288 117.5 288 144L288 496C288 522.5 266.5 544 240 544L176 544C149.5 544 128 522.5 128 496L128 144zM400 128C391.2 128 384 135.2 384 144L384 496C384 504.8 391.2 512 400 512L464 512C472.8 512 480 504.8 480 496L480 144C480 135.2 472.8 128 464 128L400 128zM352 144C352 117.5 373.5 96 400 96L464 96C490.5 96 512 117.5 512 144L512 496C512 522.5 490.5 544 464 544L400 544C373.5 544 352 522.5 352 496L352 144z" />
                     </svg> -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium pause-icon d-none">
-                        <path fill="currentColor" d="M176 96C149.5 96 128 117.5 128 144L128 496C128 
-522.5 149.5 544 176 544L240 544C266.5 544 288 522.5 288 496L288 144C288 
-117.5 266.5 96 240 96L176 96zM400 96C373.5 96 352 117.5 352 144L352 
-496C352 522.5 373.5 544 400 544L464 544C490.5 544 512 522.5 512 496L512 
-144C512 117.5 490.5 96 464 96L400 96z" />
+                        <path fill="currentColor"
+                            d="M176 96C149.5 96 128 117.5 128 144L128 496C128 522.5 149.5 544 176 544L240 544C266.5 544 288 522.5 288 496L288 144C288 117.5 266.5 96 240 96L176 96zM400 96C373.5 96 352 117.5 352 144L352 496C352 522.5 373.5 544 400 544L464 544C490.5 544 512 522.5 512 496L512 144C512 117.5 490.5 96 464 96L400 96z" />
                     </svg>
                 </button>
                 <!-- Progress slider control -->
@@ -492,7 +494,7 @@
             <!-- Volume control -->
             <div class="volume-control">
                 <!-- Volume button -->
-                <button id="volume-btn" class="btn-icon">
+                <button id="volume-button" class="button-icon">
                     <!-- Volume icon -->
                     <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium">
                         <path fill="currentColor"
@@ -517,8 +519,8 @@
                 <input id="volume-slider" class="slider" type="range">
             </div>
 
-            <!-- Menu btn -->
-            <button id="menu-btn" class="btn-icon">
+            <!-- Menu button -->
+            <button id="menu-button" class="button-icon">
                 <!-- Ellipsis vertical -->
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium">
                     <path fill="currentColor"
@@ -528,8 +530,8 @@
 
             <!-- Menu -->
             <div id="menu">
-                <!-- Download btn -->
-                <button id="menu-download-btn" class="btn" type="button" title="Descargar">
+                <!-- Download button -->
+                <button id="menu-download-button" class="button" type="button" title="Descargar">
                     <!-- Download icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
                         class="icon-medium menu-download-icon">
@@ -537,8 +539,8 @@
                             d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z" />
                     </svg> Descargar
                 </button>
-                <!-- Share btn -->
-                <button id="menu-share-btn" class="btn" type="button" title="Compartir">
+                <!-- Share button -->
+                <button id="menu-share-button" class="button" type="button" title="Compartir">
                     <!-- Share-nodes icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium menu-share-icon">
                         <path fill="currentColor"
@@ -569,7 +571,10 @@
 
         const audioElement = new Audio(audioUrl);
 
-        const audioRemainingTimeEl = document.getElementById("audio-remaining-time");
+        const DOM = {
+            audioRemainingTimeEl: document.getElementById("audio-remaining-time"),
+            playButton: document.getElementById("play-button")
+        }
 
         document.addEventListener("DOMContentLoaded", () => {
 
@@ -577,17 +582,12 @@
 
         audioElement.addEventListener("timeupdate", () => {
             const remainingTime = Math.max(0, audioElement.duration - audioElement.currentTime);
-            audioRemainingTimeEl.textContent = `-${formatDuration(remainingTime)}`;
+            DOM.audioRemainingTimeEl.textContent = `-${formatDuration(remainingTime)}`;
         });
-
-        const playBtn = document.getElementById("play-btn");
-
-        const playIcon = playBtn?.querySelector(".play-icon");
-        const pauseIcon = playBtn?.querySelector(".pause-icon");
 
         let isPlaying = false;
 
-        playBtn.addEventListener("click", () => {
+        DOM.playButton.addEventListener("click", () => {
 
             if (isPlaying) {
                 pauseAudio();
@@ -597,14 +597,13 @@
 
         });
 
-
         // Download audio
-        const menuBtn = document.getElementById("menu-btn");
+        const menuButton = document.getElementById("menu-button");
         const menu = document.getElementById("menu");
 
-        const menuDownloadBtn = document.getElementById("menu-download-btn");
+        const menuDownloadButton = document.getElementById("menu-download-button");
 
-        menuDownloadBtn.addEventListener("click", async () => {
+        menuDownloadButton.addEventListener("click", async () => {
 
             menu.style.display = "none";
 
@@ -647,7 +646,7 @@
 
         });
 
-        menuBtn.addEventListener("click", (e) => {
+        menuButton.addEventListener("click", (e) => {
             e.stopPropagation();
             menu.style.display = "flex";
         });
@@ -685,14 +684,14 @@
         // UI
         function updatePlayPauseButton() {
 
-            playBtn.title = isPlaying ? "Pausar" : "Reproducir";
-            playBtn.setAttribute("aria-label", playBtn.title);
+            DOM.playButton.title = isPlaying ? "Pausar" : "Reproducir";
+            DOM.playButton.setAttribute("aria-label", DOM.playButton.title);
 
-            playBtn.setAttribute("data-playing", isPlaying);
-            playBtn.setAttribute("aria-pressed", isPlaying);
+            DOM.playButton.setAttribute("data-playing", isPlaying);
+            DOM.playButton.setAttribute("aria-pressed", isPlaying);
 
-            playIcon.classList.toggle("d-none", isPlaying);
-            pauseIcon.classList.toggle("d-none", !isPlaying);
+            DOM.playButton?.querySelector(".play-icon").classList.toggle("d-none", isPlaying);
+            DOM.playButton?.querySelector(".pause-icon").classList.toggle("d-none", !isPlaying);
         }
 
         audioElement.addEventListener("play", () => {
