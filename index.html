@@ -11,7 +11,7 @@
             --bg: #0d1117;
             --primary: #f0f6fc;
             --secondary: #9198a1;
-            --accent: rgb(68, 147, 248);
+            --accent: hsl(214, 93%, 62%);
         }
 
         * {
@@ -216,7 +216,7 @@
             gap: .5rem;
 
             background-color: #010409;
-            border: 1px solid #3d444d;
+            border: 1px solid #191f1b;
             border-radius: 1rem;
             height: 64px;
             user-select: none;
@@ -265,6 +265,11 @@
         .playlist-item .playlist-item-number {
             text-align: center;
             font-variant-numeric: tabular-nums;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
         }
 
         .playlist-item .playlist-item-info {
@@ -356,12 +361,27 @@
         .d-none {
             display: none;
         }
+
+        .playlist-item.is-playing .item-number {
+            opacity: 0;
+        }
+
+        .playlist-item.is-playing .playlist-item-number {
+            background: transparent url('data:image/svg+xml;charset=utf8,<svg width="14" height="16" viewBox="0 0 14 16" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="10" width="2" height="7" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="7;16;7" dur="0.7s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.7s" repeatCount="indefinite" /></rect><rect x="4" y="7" width="2" height="4" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="4;16;4" dur="0.5s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.5s" repeatCount="indefinite" /></rect><rect x="8" y="9" width="2" height="16" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="16;16;16" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.8s" repeatCount="indefinite" /></rect><rect x="12" y="8" width="2" height="10" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="10;16;10" dur="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.6s" repeatCount="indefinite" /></rect></svg>') no-repeat center center;
+            background-size: 80% 80%;
+        }
     </style>
 </head>
 
 <body>
 
-    <header></header>
+    <header>
+        <!--<section style="width: 400px;background-color: #010409;border: 1px solid #191f1b;padding: 1rem;border-radius: 1rem;text-align: center;">
+            <h2 style="font-size: 1rem;font-weight: 600;line-height: 2;">Estás escuchando</h2>
+            <p style="">Fletcher's Song In Club</p>
+            <p style="font-size: 14px;color: var(--secondary);">Justin Hurwitz</p>
+        </section> -->
+    </header>
 
     <main class="main">
 
@@ -418,7 +438,7 @@
 
             <!-- Playlist items -->
             <ul class="playlist-items">
-                <li class="playlist-item is-selected">
+                <li class="playlist-item is-selected is-playing">
                     <div class="playlist-item-number">1</div>
                     <div class="playlist-item-info">
                         <div class="playlist-item-title">Fletcher's Song In Club</div>
@@ -809,9 +829,14 @@
                 playlistItem.classList.add("playlist-item");
                 playlistItem.dataset.trackId = track.id;
 
-                const itemNumber = document.createElement("div");
-                itemNumber.classList.add("playlist-item-number");
+                const div = document.createElement("div");
+                div.classList.add("playlist-item-number");
+
+                const itemNumber = document.createElement("span");
+                itemNumber.classList.add("item-number");
                 itemNumber.textContent = track.id;
+
+                div.appendChild(itemNumber);
 
                 const itemInfo = document.createElement("div");
                 itemInfo.classList.add("playlist-item-info");
@@ -829,7 +854,7 @@
                 itemDuration.classList.add("playlist-item-duration");
                 itemDuration.textContent = `${formatDuration(track.durationSeconds)}`;
 
-                playlistItem.append(itemNumber, itemInfo, itemDuration);
+                playlistItem.append(div, itemInfo, itemDuration);
 
                 fragment.appendChild(playlistItem);
             }
