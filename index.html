@@ -18,7 +18,7 @@
         :root {
             --bg: #0d1117;
             --primary: rgb(240, 246, 252);
-            --secondary: #9198a1;
+            --secondary: hsl(214, 8%, 60%);
             --accent: hsl(214, 93%, 62%);
             --accent: hsl(133, 50%, 49%);
         }
@@ -41,7 +41,7 @@
             background-color: var(--bg);
             color: var(--primary);
 
-            padding: 1rem;
+            /* padding: 1rem; */
         }
 
         .main {
@@ -50,7 +50,9 @@
         }
 
         .playlist-box {
-            border: 1px solid #3d444d;
+            width: 100%;
+            background-color: #010409;
+            border: 1px solid #191f1b;
             font-size: 14px;
             user-select: none;
             border-radius: .5rem;
@@ -65,6 +67,29 @@
             padding: 1rem;
             font-size: .875rem;
             /* color: #b3b3b3; */
+        }
+
+        .player-box {
+            width: 100%;
+            background-color: #010409;
+            border: 1px solid #191f1b;
+            user-select: none;
+            border-radius: .5rem;
+
+            padding: 1rem;
+        }
+
+        .controls {
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-block: 1rem;
+        }
+
+        .player-box .button-icon {
+            width: 40px;
+            height: 40px;
         }
 
         /* Button */
@@ -152,18 +177,10 @@
             height: 12px;
         }
 
-        .volume-control,
-        .progress-control {
-            display: flex;
-            align-items: center;
-            gap: .25rem;
-        }
-
         .slider {
             -webkit-appearance: none;
             background: transparent;
             width: 100%;
-            max-width: 72px;
             display: block;
             height: 24px;
             cursor: pointer;
@@ -215,32 +232,6 @@
 
         .slider:not(:disabled):hover::-webkit-slider-thumb {
             opacity: 1;
-        }
-
-        .player-box {
-            width: 100%;
-            background-color: #010409;
-            border: 1px solid #191f1b;
-            border-radius: .5rem;
-            /* height: 64px; */
-            user-select: none;
-            padding: 1rem;
-
-            position: relative;
-            margin-top: 1rem;
-        }
-
-        .controls {
-            display: flex;
-            align-content: center;
-            justify-content: center;
-            gap: 1rem;
-            margin-block: 1rem;
-        }
-
-        .player-box .button-icon {
-            width: 40px;
-            height: 40px;
         }
 
         /* Playlist */
@@ -321,19 +312,6 @@
             font-size: 14px;
         }
 
-        /* .audio-progress-time #audio-duration::before {
-            content: " / ";
-            color: #b3b3b3;
-        } */
-
-        #volume-slider {
-            max-width: 104px;
-        }
-
-        #audio-progress-slider {
-            max-width: 400px;
-        }
-
         /* Shuffle button */
         #shuffle-button[aria-pressed="true"] {
             color: var(--accent);
@@ -360,8 +338,9 @@
         }
 
         .header h1 {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             font-weight: 500;
+            line-height: 2;
         }
 
         .header>p {
@@ -413,7 +392,7 @@
             <p style="font-size: 14px;color: var(--secondary);">Justin Hurwitz</p>
         </section> -->
         <h1>Web Player</h1>
-        <p>Melodía, ritmo y armonía, combinados.</p>
+        <p>Melodía, ritmo y armonía, combinados</p>
         <p>Dale play &#9655; a tu mundo</p>
     </header>
 

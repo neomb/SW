@@ -161,3 +161,62 @@ https://open.spotifycdn.com/cdn/images/equaliser-green.f8937a92.svg
             </div>
 
         </section>
+
+
+
+<svg class="test" width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="2" height="4" fill="crimson">
+        <animate attributeName="height" values="2;14;2" dur=".7s" repeatCount="indefinite" />
+        <animate attributeName="y" values="12;0;12" dur=".7s" repeatCount="indefinite" />
+    </rect>
+    <rect x="4" y="0" width="2" height="14" fill="crimson">
+        <animate attributeName="height" values="2;14;2" dur=".5s" repeatCount="indefinite" />
+        <animate attributeName="y" values="12;0;12" dur=".5s" repeatCount="indefinite" />
+    </rect>
+    <rect x="8" y="0" width="2" height="14" fill="crimson">
+        <animate attributeName="height" values="2;14;2" dur=".8s" repeatCount="indefinite" />
+        <animate attributeName="y" values="12;0;12" dur=".8s" repeatCount="indefinite" />
+    </rect>
+    <rect x="12" y="0" width="2" height="14" fill="crimson">
+        <animate attributeName="height" values="2;14;2" dur=".6s" repeatCount="indefinite" />
+        <animate attributeName="y" values="12;0;12" dur=".6s" repeatCount="indefinite" />
+    </rect>
+</svg><svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="11" width="2" height="3" fill="crimson">
+        <animate attributeName="height" values="3;12;5;14;3" dur=".7s" repeatCount="indefinite" />
+        <animate attributeName="y" values="11;2;9;0;11" dur=".7s" repeatCount="indefinite" />
+    </rect>
+    <rect x="4" y="11" width="2" height="3" fill="crimson">
+        <animate attributeName="height" values="3;12;5;14;3" dur=".7s" begin=".12s" repeatCount="indefinite" />
+        <animate attributeName="y" values="11;2;9;0;11" dur=".7s" begin=".12s" repeatCount="indefinite" />
+    </rect>
+    <rect x="8" y="11" width="2" height="3" fill="crimson">
+        <animate attributeName="height" values="3;12;5;14;3" dur=".7s" begin=".24s" repeatCount="indefinite" />
+        <animate attributeName="y" values="11;2;9;0;11" dur=".7s" begin=".24s" repeatCount="indefinite" />
+    </rect>
+    <rect x="12" y="11" width="2" height="3" fill="crimson">
+        <animate attributeName="height" values="3;12;5;14;3" dur=".7s" begin=".36s" repeatCount="indefinite" />
+        <animate attributeName="y" values="11;2;9;0;11" dur=".7s" begin=".36s" repeatCount="indefinite" />
+    </rect>
+</svg><svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="2" height="14" fill="crimson">
+        <animate attributeName="height" values="14;5;10;4;14" dur=".7s" repeatCount="indefinite" />
+        <animate attributeName="y" values="0;9;4;10;0" dur=".7s" repeatCount="indefinite" />
+    </rect>
+    <rect x="4" y="0" width="2" height="14" fill="crimson">
+        <animate attributeName="height" values="14;5;10;4;14" dur=".7s" begin=".12s" repeatCount="indefinite" />
+        <animate attributeName="y" values="0;9;4;10;0" dur=".7s" begin=".12s" repeatCount="indefinite" />
+    </rect>
+    <rect x="8" y="0" width="2" height="14" fill="crimson">
+        <animate attributeName="height" values="14;5;10;4;14" dur=".7s" begin=".24s" repeatCount="indefinite" />
+        <animate attributeName="y" values="0;9;4;10;0" dur=".7s" begin=".24s" repeatCount="indefinite" />
+    </rect>
+    <rect x="12" y="0" width="2" height="14" fill="crimson">
+        <animate attributeName="height" values="14;5;10;4;14" dur=".7s" begin=".36s" repeatCount="indefinite" />
+        <animate attributeName="y" values="0;9;4;10;0" dur=".7s" begin=".36s" repeatCount="indefinite" />
+    </rect>
+</svg>
+
+valor inicial;
+valor intermedio;
+valor final
