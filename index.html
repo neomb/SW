@@ -240,7 +240,7 @@
             scrollbar-width: thin;
             height: 100%;
             max-height: 312px;
-            max-height: 280px;
+            max-height: 224px;
             margin-block: 1rem;
         }
 
@@ -305,8 +305,15 @@
 
         /* Audio progress time */
         .audio-progress-time {
-            white-space: nowrap;
+            display: flex;
+            justify-content: space-between;
             font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .audio-progress-time .audio-current-time,
+        .audio-duration {
+            font-variant-numeric: tabular-nums;
         }
 
         /* Shuffle button */
@@ -576,7 +583,7 @@
                 <div class="audio-progress-time">
                     <!-- <span id="audio-remaining-time">-0:00</span> -->
                     <span id="audio-current-time">0:00</span>
-                    <span id="audio-duration" style="float: right;">3:00</span>
+                    <span id="audio-duration">3:00</span>
                 </div>
             </div>
 
