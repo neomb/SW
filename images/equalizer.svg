@@ -1,0 +1,20 @@
+<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="10" width="2" height="7" fill="#4493f8">
+        <animate attributeName="height" values="7;16;7" dur="0.7s" repeatCount="indefinite" />
+        <animate attributeName="y" values="16;0;16" dur="0.7s" repeatCount="indefinite" />
+    </rect>
+    <rect x="4" y="7" width="2" height="4" fill="#4493f8">
+        <animate attributeName="height" values="4;16;4" dur="0.5s" repeatCount="indefinite" />
+        <animate attributeName="y" values="16;0;16" dur="0.5s" repeatCount="indefinite" />
+    </rect>
+    <rect x="8" y="9" width="2" height="16" fill="#4493f8">
+        <animate attributeName="height" values="16;16;16" dur="0.8s" repeatCount="indefinite" />
+        <animate attributeName="y" values="16;0;16" dur="0.8s" repeatCount="indefinite" />
+    </rect>
+    <rect x="12" y="8" width="2" height="10" fill="#4493f8">
+        <animate attributeName="height" values="10;16;10" dur="0.6s" repeatCount="indefinite" />
+        <animate attributeName="y" values="16;0;16" dur="0.6s" repeatCount="indefinite" />
+    </rect>
+</svg>
+
+<!-- <svg width="14" height="16" viewBox="0 0 14 16" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="10" width="2" height="7" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="7;16;7" dur="0.7s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.7s" repeatCount="indefinite" /></rect><rect x="4" y="7" width="2" height="4" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="4;16;4" dur="0.5s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.5s" repeatCount="indefinite" /></rect><rect x="8" y="9" width="2" height="16" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="16;16;16" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.8s" repeatCount="indefinite" /></rect><rect x="12" y="8" width="2" height="10" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="10;16;10" dur="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.6s" repeatCount="indefinite" /></rect></svg> -->

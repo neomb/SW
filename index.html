@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Worker</title>
+    <meta name="author" content="Bentzi">
+    <meta name="keywords"
+        content="Audio Player, Music Player, Express Audio, Web Player, Music APP, Reproductor de Música, Reproductor de Audio, Reproductor Web de Audio, Music Web Player, Express Music">
+
+    <!-- Preconnect (speed boost) -->
+    <link rel="preconnect" href="https://neobte.github.io" crossorigin>
+    
+    <title>Web Player</title>
 
     <style>
         :root {
@@ -44,7 +51,7 @@
             border: 1px solid #3d444d;
             font-size: 14px;
             user-select: none;
-            border-radius: 1rem;
+            border-radius: .5rem;
         }
 
         .playlist-header {
@@ -97,7 +104,7 @@
             aspect-ratio: 1;
             padding: 0;
 
-            min-height: 2.375rem;
+            /* min-height: 2.375rem; */
             text-decoration: none;
 
             font-size: 1rem;
@@ -106,7 +113,7 @@
 
             border-radius: .375rem;
             border: 1px solid #3d444d;
-            border: none;
+            /* border: none; */
 
             cursor: pointer;
             user-select: none;
@@ -212,12 +219,13 @@
             width: 100%;
             background-color: #010409;
             border: 1px solid #191f1b;
-            border-radius: 1rem;
+            border-radius: .5rem;
             /* height: 64px; */
             user-select: none;
             padding: 1rem;
 
             position: relative;
+            margin-top: 1rem;
         }
 
         .controls {
@@ -229,8 +237,8 @@
         }
 
         .player-box .button-icon {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
         }
 
         /* Playlist */
@@ -953,7 +961,6 @@
             DOM.shuffleButton.setAttribute("aria-pressed", shuffleEnabled);
             DOM.shuffleButton.setAttribute("aria-label", DOM.shuffleButton.title);
         }
-
 
         // Update repeat button
         function updateRepeatButtonUI() {
