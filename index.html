@@ -31,8 +31,6 @@
 
         body {
             min-height: 100vh;
-            /* background: #f2f0eb; */
-            font-family: Arial, sans-serif;
             font-family: system-ui, sans-serif;
             display: flex;
             flex-direction: column;
@@ -41,7 +39,7 @@
             background-color: var(--bg);
             color: var(--primary);
 
-            /* padding: 1rem; */
+            padding: 1rem;
         }
 
         .main {
@@ -59,14 +57,12 @@
         }
 
         .playlist-header {
-            /* margin-bottom: .5rem; */
             border-bottom: 1px solid #3d444d;
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 1rem;
             font-size: .875rem;
-            /* color: #b3b3b3; */
         }
 
         .player-box {
@@ -152,6 +148,7 @@
             position: relative;
         }
 
+        /* Icons */
         .icon-large {
             width: 1.75rem;
             height: 1.75rem;
@@ -177,15 +174,18 @@
             height: 12px;
         }
 
+        /* Slider */
+
         .slider {
             -webkit-appearance: none;
-            background: transparent;
             width: 100%;
+            background: transparent;
             display: block;
             height: 24px;
             cursor: pointer;
         }
 
+        /* Mozilla */
         .slider::-moz-range-track {
             background-color: var(--primary);
             height: 3px;
@@ -215,23 +215,22 @@
         /* Chrome, Safari y Edge */
         .slider::-webkit-slider-runnable-track {
             background: var(--primary);
-            height: 4px;
+            height: 3px;
             border-radius: .25rem;
         }
 
         .slider:not(:disabled)::-webkit-slider-thumb {
-            opacity: 0;
             -webkit-appearance: none;
             /* Fórmula para calcular el margin-top (track-height - thumb-height) / 2 */
-            margin-top: -4px;
+            margin-top: -4.5px;
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background-color: #3d444d;
+            background-color: var(--accent);
         }
 
-        .slider:not(:disabled):hover::-webkit-slider-thumb {
-            opacity: 1;
+        .slider:focus::-webkit-slider-runnable-track {
+            background-color: var(--accent);
         }
 
         /* Playlist */
@@ -297,7 +296,6 @@
         }
 
         .playlist-item .playlist-item-info .playlist-item-artist {
-            /* font-size: 12px; */
             color: var(--secondary);
         }
 
@@ -308,7 +306,6 @@
         /* Audio progress time */
         .audio-progress-time {
             white-space: nowrap;
-            /* font-size: clamp(14px, 1.5vw, 16px); */
             font-size: 14px;
         }
 
