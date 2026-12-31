@@ -8,6 +8,7 @@
     <meta name="keywords"
         content="Audio Player, Music Player, Express Audio, Web Player, Music APP, Reproductor de Música, Reproductor de Audio, Reproductor Web de Audio, Music Web Player, Express Music">
 
+    <link rel="shortcut icon" href="./images/favicon.png" type="image/png" sizes="16x16 32x32">
     <!-- Preconnect (speed boost) -->
     <link rel="preconnect" href="https://neobte.github.io" crossorigin>
     
@@ -19,6 +20,8 @@
             --primary: rgb(240, 246, 252);
             --secondary: #9198a1;
             --accent: hsl(214, 93%, 62%);
+            --accent: #3fb950;
+            --accent: hsl(133, 50%, 49%);
         }
 
         * {
@@ -233,7 +236,7 @@
             align-content: center;
             justify-content: center;
             gap: 1rem;
-            margin-block: .5rem;
+            margin-block: 1rem;
         }
 
         .player-box .button-icon {
@@ -380,7 +383,7 @@
 
         /* Playlist item is playing show the equaliser */
         .playlist-item.is-playing .playlist-item-number {
-            background: transparent url('data:image/svg+xml;charset=utf8,<svg width="14" height="16" viewBox="0 0 14 16" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="10" width="2" height="7" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="7;16;7" dur="0.7s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.7s" repeatCount="indefinite" /></rect><rect x="4" y="7" width="2" height="4" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="4;16;4" dur="0.5s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.5s" repeatCount="indefinite" /></rect><rect x="8" y="9" width="2" height="16" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="16;16;16" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.8s" repeatCount="indefinite" /></rect><rect x="12" y="8" width="2" height="10" fill="hsl(214, 93%, 62%)"><animate attributeName="height" values="10;16;10" dur="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.6s" repeatCount="indefinite" /></rect></svg>') no-repeat center center;
+            background: transparent url('data:image/svg+xml;charset=utf8,<svg width="14" height="16" viewBox="0 0 14 16" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="10" width="2" height="7" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="7;16;7" dur="0.7s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.7s" repeatCount="indefinite" /></rect><rect x="4" y="7" width="2" height="4" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="4;16;4" dur="0.5s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.5s" repeatCount="indefinite" /></rect><rect x="8" y="9" width="2" height="16" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="16;16;16" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.8s" repeatCount="indefinite" /></rect><rect x="12" y="8" width="2" height="10" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="10;16;10" dur="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.6s" repeatCount="indefinite" /></rect></svg>') no-repeat center center;
             background-size: 80% 80%;
         }
     </style>
