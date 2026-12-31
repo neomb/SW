@@ -11,7 +11,7 @@
     <link rel="shortcut icon" href="./images/favicon.png" type="image/png" sizes="16x16 32x32">
     <!-- Preconnect (speed boost) -->
     <link rel="preconnect" href="https://neobte.github.io" crossorigin>
-    
+
     <title>Web Player</title>
 
     <style>
@@ -20,7 +20,6 @@
             --primary: rgb(240, 246, 252);
             --secondary: #9198a1;
             --accent: hsl(214, 93%, 62%);
-            --accent: #3fb950;
             --accent: hsl(133, 50%, 49%);
         }
 
@@ -353,6 +352,22 @@
             display: block;
         }
 
+        /* Header */
+        .header {
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .header>p {
+            color: var(--secondary);
+        }
+
         /* Footer */
         footer {
             font-size: .875rem;
@@ -391,12 +406,15 @@
 
 <body>
 
-    <header>
+    <header class="header">
         <!--<section style="width: 400px;background-color: #010409;border: 1px solid #191f1b;padding: 1rem;border-radius: 1rem;text-align: center;">
             <h2 style="font-size: 1rem;font-weight: 600;line-height: 2;">Estás escuchando</h2>
             <p style="">Fletcher's Song In Club</p>
             <p style="font-size: 14px;color: var(--secondary);">Justin Hurwitz</p>
         </section> -->
+        <h1>Web Player</h1>
+        <p>Melodía, ritmo y armonía, combinados.</p>
+        <p>Dale play &#9655; a tu mundo</p>
     </header>
 
     <main class="main">
