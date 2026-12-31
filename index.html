@@ -42,6 +42,27 @@
             padding: 1rem;
         }
 
+        /* Header */
+        .header {
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 2;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            opacity: .6;
+        }
+
+        .header>p {
+            color: var(--secondary);
+            letter-spacing: .05em;
+        }
+
         .main {
             width: 100%;
             max-width: 400px;
@@ -334,25 +355,8 @@
             display: block;
         }
 
-        /* Header */
-        .header {
-            font-size: 1rem;
-            text-align: center;
-            margin-bottom: 1rem;
-        }
-
-        .header h1 {
-            font-size: 1.25rem;
-            font-weight: 500;
-            line-height: 2;
-        }
-
-        .header>p {
-            color: var(--secondary);
-        }
-
         /* Footer */
-        footer {
+        .footer {
             font-size: .875rem;
             margin-top: 1rem;
         }
@@ -363,6 +367,7 @@
             justify-content: center;
             gap: .25rem;
             color: var(--secondary);
+            letter-spacing: .05em;
         }
 
         .footer-made-by svg {
@@ -620,7 +625,7 @@
 
     </main>
 
-    <footer>
+    <footer class="footer">
         <div class="footer-made-by">
             Made with <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                 fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -638,25 +643,28 @@
 
         'use strict';
 
+        function $(id) {
+            return document.getElementById(id);
+        }
+
         const DOM = {
             // Playlist items
             playlistItems: document.querySelector(".playlist-items"),
             // Controls
-            shuffleButton: document.getElementById("shuffle-button"),
-            backwardButton: document.getElementById("backward-button"),
-            playButton: document.getElementById("play-button"),
-            forwardButton: document.getElementById("forward-button"),
-            repeatButton: document.getElementById("repeat-button"),
+            shuffleButton: $("shuffle-button"),
+            backwardButton: $("backward-button"),
+            playButton: $("play-button"),
+            forwardButton: $("forward-button"),
+            repeatButton: $("repeat-button"),
             // Audio element
             audio: new Audio(),
             // Audio track counter
-            currentTrackNumber: document.getElementById("current-track-number"),
-            totalTracks: document.getElementById("total-tracks"),
+            currentTrackNumber: $("current-track-number"),
+            totalTracks: $("total-tracks"),
             // Audio progress control
-            audioProgressSlider: document.getElementById("audio-progress-slider"),
-            audioCurrentTime: document.getElementById("audio-current-time"),
-            audioDuration: document.getElementById("audio-duration"),
-
+            audioProgressSlider: $("audio-progress-slider"),
+            audioCurrentTime: $("audio-current-time"),
+            audioDuration: $("audio-duration"),
         }
 
         const protocol = "https:";
