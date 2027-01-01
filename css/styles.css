@@ -1,0 +1,137 @@
+.grid {
+  display: grid;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-end {
+  justify-content: end;
+}
+
+.gap-8 {
+  gap: .5rem;
+}
+
+.gap-10 {
+  gap: .625rem;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+/*
+flex-grow: 1; Puede crecer para ocupar espacio libre (1).
+flex-shrink: 1; Puede encogerse si falta espacio (1).
+flex-basis: auto; Parte de su tamaño inicial (auto), calculado según su tamaño o contenido.
+*/
+.flex-auto {
+  flex: 1 1 auto;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.w-auto {
+  width: auto;
+}
+
+.fs-12 {
+  font-size: .75rem;
+}
+
+.fs-14 {
+  font-size: .875rem;
+}
+
+.min-w-40 {
+  min-width: 2.5rem;
+}
+
+.text-start {
+  text-align: start;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-end {
+  text-align: end;
+}
+
+.d-none {
+  display: none;
+}
+
+.p-1 {
+  padding: 1rem;
+}
+
+.px-1 {
+  padding-inline: 1rem;
+}
+
+.py-1 {
+  padding-block: 1rem;
+}
+
+.mx-1 {
+  margin-inline: 1rem;
+}
+
+.my-1 {
+  margin-block: 1rem;
+}
+
+.m-1 {
+  margin: 1rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+  height: 24px;
+  display: block;
+  cursor: pointer;
+}
+
+/* Mozilla */
+.slider::-moz-range-track {
+  /* background: linear-gradient(to right, #dc143c, #ff9800);*/
+  background: hsl(0, 0%, 17%);
+  height: 4px;
+  border-radius: .25rem;
+  
+}
+
+.slider::-moz-range-progress {
+  background-color: #9400ff;
+  height: 3px;
+  border-radius: .25rem;
+  border: 1px solid #6822a6;
+}
+
+.slider::-moz-range-thumb {
+  border: 1px solid #6822a6;
+  background: #9400ff;
+
+  width: 3px;
+  height: 10px;
+}
