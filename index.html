@@ -66,7 +66,7 @@
 
         .main {
             width: 100%;
-            max-width: 400px;
+            max-width: 384px;
         }
 
         .playlist-box {
@@ -104,7 +104,7 @@
             align-content: center;
             justify-content: center;
             gap: 1rem;
-            margin-block: 1re;
+            /* margin-bottom: .5rem; */
         }
 
         .player-box .button-icon {
@@ -263,7 +263,7 @@
             overflow: auto;
             scrollbar-width: thin;
             height: 100%;
-            max-height: 280px;
+            max-height: 270px;
             /* max-height: 224px; */
             margin-block: 1rem;
         }
@@ -304,7 +304,7 @@
         }
 
         .playlist-item .playlist-item-info .playlist-item-title {
-            font-size: 1rem;
+            /* font-size: .875rem; */
         }
 
         .playlist-item .playlist-item-info .playlist-item-title,
@@ -516,6 +516,20 @@
             <!-- Player -->
             <section class="player-box">
 
+                <!-- Audio progress control -->
+                <div class="audio-progress-control">
+                    <!-- Progress slider control -->
+                    <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
+
+                    <!-- Audio progress time -->
+                    <div class="audio-progress-time">
+                        <!-- <span id="audio-remaining-time">-0:00</span> -->
+                        <span id="audio-current-time">0:00</span>
+                        <span id="audio-duration">3:00</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
                 <div class="controls">
                     <!-- Shuffle button -->
                     <button id="shuffle-button" class="button-icon" type="button" title="Activar reproducción aleatoria"
@@ -547,7 +561,8 @@
                                 d="M147.6 101.6C135.5 108.8 128 121.9 128 136L128 504C128 518.1 135.5 531.2 147.6 538.4C159.7 545.6 174.8 545.9 187.2 539.1L523.2 355.1C536 348.1 544 334.6 544 320C544 305.4 536 291.9 523.2 284.9L187.2 100.9C174.8 94.1 159.8 94.4 147.6 101.6zM171.8 129L507.8 313C510.4 314.4 512 317.1 512 320C512 322.9 510.4 325.6 507.8 327L171.8 511C169.3 512.4 166.3 512.3 163.9 510.9C161.5 509.5 160 506.8 160 504L160 136C160 133.2 161.5 130.6 163.9 129.1C166.3 127.6 169.3 127.6 171.8 129z" />
                         </svg>
                         <!-- Pause icon -->
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-large pause-icon d-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
+                            class="icon-large pause-icon d-none">
                             <path fill="currentColor"
                                 d="M176 128C167.2 128 160 135.2 160 144L160 496C160 504.8 167.2 512 176 512L240 512C248.8 512 256 504.8 256 496L256 144C256 135.2 248.8 128 240 128L176 128zM128 144C128 117.5 149.5 96 176 96L240 96C266.5 96 288 117.5 288 144L288 496C288 522.5 266.5 544 240 544L176 544C149.5 544 128 522.5 128 496L128 144zM400 128C391.2 128 384 135.2 384 144L384 496C384 504.8 391.2 512 400 512L464 512C472.8 512 480 504.8 480 496L480 144C480 135.2 472.8 128 464 128L400 128zM352 144C352 117.5 373.5 96 400 96L464 96C490.5 96 512 117.5 512 144L512 496C512 522.5 490.5 544 464 544L400 544C373.5 544 352 522.5 352 496L352 144z" />
                         </svg>
@@ -578,19 +593,6 @@
                                 d="M512 161L512 159L448 105.7L448 214.4L512 161.1zM416 144L416 87.5C416 74.5 426.5 64 439.5 64C445 64 450.3 65.9 454.5 69.4L532.5 134.4C539.8 140.5 544 149.5 544 159L544 161C544 170.5 539.8 179.5 532.5 185.6L454.5 250.6C450.3 254.1 445 256 439.5 256C426.5 256 416 245.5 416 232.5L416 176L256 176C167.6 176 96 247.6 96 336C96 344.8 88.8 352 80 352C71.2 352 64 344.8 64 336C64 230 150 144 256 144L416 144zM192 480L192 479.9L192 425.6L128 478.9L128 480.9L192 534.2L192 479.9L192 479.8zM224 407.5L224 464L384 464C472.4 464 544 392.4 544 304C544 295.2 551.2 288 560 288C568.8 288 576 295.2 576 304C576 410 490 496 384 496L224 496L224 552.5C224 565.5 213.5 576 200.5 576C195 576 189.7 574.1 185.5 570.6L107.5 505.6C100.2 499.5 96 490.5 96 481L96 479C96 469.5 100.2 460.5 107.5 454.4L185.5 389.4C189.7 385.9 195 384 200.5 384C213.5 384 224 394.5 224 407.5zM352 272L352 368C352 376.8 344.8 384 336 384C327.2 384 320 376.8 320 368L320 304L313.6 308.8C306.5 314.1 296.5 312.7 291.2 305.6C285.9 298.5 287.3 288.5 294.4 283.2L326.4 259.2C331.2 255.6 337.7 255 343.2 257.7C348.7 260.4 352 266 352 272z" />
                         </svg>
                     </button>
-                </div>
-
-                <!-- Audio progress control -->
-                <div class="audio-progress-control">
-                    <!-- Progress slider control -->
-                    <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
-
-                    <!-- Audio progress time -->
-                    <div class="audio-progress-time">
-                        <!-- <span id="audio-remaining-time">-0:00</span> -->
-                        <span id="audio-current-time">0:00</span>
-                        <span id="audio-duration">3:00</span>
-                    </div>
                 </div>
 
                 <!-- Menu button -->
