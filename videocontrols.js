@@ -2941,9 +2941,7 @@ this.VideoControlsImplWidget = class {
                       data-l10n-name="position-duration-format"></span>
               </bdi>
               <div id="controlBarSpacer" class="controlBarSpacer" hidden="true" role="none"></div>
-              <button id="muteButton"
-                      class="button muteButton"
-                      tabindex="-1"/>
+              <button id="muteButton" class="button muteButton" tabindex="-1"/>
               <div id="volumeStack" class="volumeStack progressContainer" role="none">
                 <input type="range" id="volumeControl" class="volumeControl" min="0" max="100" step="1" tabindex="-1"
                        data-l10n-id="videocontrols-volume-control"/>

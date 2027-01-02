@@ -406,6 +406,8 @@
             background: transparent url('data:image/svg+xml;charset=utf8,<svg width="14" height="16" viewBox="0 0 14 16" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="10" width="2" height="7" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="7;16;7" dur="0.7s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.7s" repeatCount="indefinite" /></rect><rect x="4" y="7" width="2" height="4" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="4;16;4" dur="0.5s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.5s" repeatCount="indefinite" /></rect><rect x="8" y="9" width="2" height="16" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="16;16;16" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.8s" repeatCount="indefinite" /></rect><rect x="12" y="8" width="2" height="10" fill="hsl(133, 50%, 49%)"><animate attributeName="height" values="10;16;10" dur="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="16;0;16" dur="0.6s" repeatCount="indefinite" /></rect></svg>') no-repeat center center;
             background-size: 80% 80%;
         }
+
+        [data-muted="true"] {}
     </style>
 </head>
 
@@ -614,10 +616,10 @@
                 </div>
 
                 <!-- Volume control-->
-                <div class="flex items-center gap-8">
+                <div class="flex items-center gap-8" style="color: var(--secondary);">
                     <!--mantiene cada barra con su ancho definido-->
                     <div class="flex-shrink-0 flex items-center justify-center min-w-32">
-
+                        <!-- Mute button -->
                         <button id="mute-button" type="button" title="Silenciar" aria-label="Silenciar"
                             aria-pressed="false" data-muted="false" class="button-icon"
                             style="width: 32px;height: 32px;">
@@ -630,9 +632,9 @@
 
                             <!-- Volume xmark icon -->
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
-                                class="volume-xmark-icon icon-medium d-none">
+                                class="volume-slash-icon icon-medium d-none">
                                 <path fill="currentColor"
-                                    d="M166.6 393.4L284.7 511.4C285.1 511.8 285.6 512 286.1 512C287.2 512 288 511.1 288 510.1L288 130C288 128.9 287.1 128.1 286.1 128.1C285.6 128.1 285.1 128.3 284.7 128.7L166.6 246.6C160.6 252.6 152.5 256 144 256L80 256C71.2 256 64 263.2 64 272L64 368C64 376.8 71.2 384 80 384L144 384C152.5 384 160.6 387.4 166.6 393.4zM80 224L144 224L262.1 105.9C268.5 99.5 277.1 96 286.1 96C304.8 96 320 111.2 320 129.9L320 510C320 528.7 304.8 543.9 286.1 543.9C277.1 543.9 268.5 540.3 262.1 534L144 416L80 416C53.5 416 32 394.5 32 368L32 272C32 245.5 53.5 224 80 224zM404.7 244.7C410.9 238.5 421.1 238.5 427.3 244.7L480 297.4L532.7 244.7C538.9 238.5 549.1 238.5 555.3 244.7C561.5 250.9 561.5 261.1 555.3 267.3L502.6 320L555.3 372.7C561.5 378.9 561.5 389.1 555.3 395.3C549.1 401.5 538.9 401.5 532.7 395.3L480 342.6L427.3 395.3C421.1 401.5 410.9 401.5 404.7 395.3C398.5 389.1 398.5 378.9 404.7 372.7L457.4 320L404.7 267.3C398.5 261.1 398.5 250.9 404.7 244.7z" />
+                                    d="M59.3 36.8C53.1 30.6 42.9 30.6 36.7 36.8C30.5 43 30.5 53.2 36.7 59.4L580.7 603.4C586.9 609.6 597.1 609.6 603.3 603.4C609.5 597.2 609.5 587 603.3 580.8L352 329.5L352 129.9C352 111.2 336.8 96 318.1 96C309.1 96 300.5 99.6 294.1 105.9L211.3 188.7L59.3 36.7zM233.9 211.4L316.7 128.6C317.1 128.2 317.6 128 318.1 128C319.2 128 320 128.9 320 129.9L320 297.4L233.9 211.3zM133.5 224L112 224C85.5 224 64 245.5 64 272L64 368C64 394.5 85.5 416 112 416L176 416L294.1 534.1C300.5 540.5 309.1 544 318.1 544C336.8 544 352 528.8 352 510.1L352 442.6L320 410.6L320 510.1C320 511.2 319.1 512 318.1 512C317.6 512 317.1 511.8 316.7 511.4L198.6 393.4C192.6 387.4 184.5 384 176 384L112 384C103.2 384 96 376.8 96 368L96 272C96 263.2 103.2 256 112 256L165.5 256L133.5 224zM441.6 243.2C434.5 237.9 424.5 239.3 419.2 246.4C413.9 253.5 415.3 263.5 422.4 268.8C438 280.5 448 299.1 448 320C448 330.9 445.3 341.1 440.5 350L463.8 373.3C474 358.1 480 339.7 480 320C480 288.6 464.9 260.7 441.6 243.2zM576 320C576 260.4 548.8 207.1 506.2 171.9C499.4 166.3 489.3 167.2 483.7 174C478.1 180.8 479 190.9 485.8 196.5C521.4 225.9 544 270.3 544 319.9C544 357.3 531.2 391.7 509.6 419L532.4 441.8C559.6 408.7 576 366.3 576 320z" />
                             </svg>
                         </button>
                     </div>
@@ -927,6 +929,8 @@
             // UI
             DOM.volumeValue.textContent = DOM.volumeSlider.value;
 
+            DOM.muteButton.dataset.muted = String(DOM.muteButton.dataset.muted === "false");
+
             updateMuteButtonUI();
         });
 
@@ -965,14 +969,17 @@
 
         DOM.volumeSlider.addEventListener("input", () => {
             currentVolume = Number(DOM.volumeSlider.value);
-            mutedBySlider = currentVolume === 0;
-            setVolume(currentVolume);
 
-            // console.log("Volume audio element: " + DOM.audio.volume);
-            // console.log("Volume slider element: " + DOM.volumeSlider.value);
+            mutedBySlider = currentVolume === 0;
+
+            DOM.muteButton.dataset.muted = mutedBySlider ? "true" : "false";
+
+            setVolume(currentVolume);
 
             // UI
             DOM.volumeValue.textContent = currentVolume;
+
+            updateMuteButtonUI();
 
         });
 
@@ -1103,11 +1110,19 @@
             }
         }
 
+        // Update mute button
         function updateMuteButtonUI() {
-            const isMuted = DOM.muteButton.getAttribute("data-muted");
-            console.log()
-            DOM.muteButton?.querySelector(".volume-xmark-icon").classList
+            const isMuted = DOM.muteButton.dataset.muted === "true";
+
+            DOM.muteButton.title = isMuted ? "Activar sonido" : "Silenciar";
+
+            DOM.muteButton.setAttribute("aria-pressed", String(isMuted));
+            DOM.muteButton.setAttribute('aria-label', DOM.muteButton.title);
+
+            DOM.muteButton?.querySelector(".volume-icon").classList.toggle("d-none", isMuted);
+            DOM.muteButton?.querySelector(".volume-slash-icon").classList.toggle("d-none", !isMuted);
         }
+
         /*** Logic ***/
 
         function setVolume(newVolume) {
