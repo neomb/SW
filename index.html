@@ -105,7 +105,7 @@
             align-content: center;
             justify-content: center;
             gap: 1rem;
-            margin-bottom: 1.125rem;
+            margin-bottom: 11px;
         }
 
         .player-box .button-icon {
@@ -619,7 +619,8 @@
                     <div class="flex-shrink-0 flex items-center justify-center min-w-32">
 
                         <button id="mute-button" type="button" title="Silenciar" aria-label="Silenciar"
-                            aria-pressed="false" class="button-icon" style="width: 32px;height: 24px;">
+                            aria-pressed="false" data-muted="false" class="button-icon"
+                            style="width: 32px;height: 32px;">
                             <!-- Volume icon -->
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
                                 class="volume-icon icon-medium">
@@ -727,8 +728,8 @@
 
         }
 
-        DOM.audio.controls = true;
-        document.body.appendChild(DOM.audio);
+        // DOM.audio.controls = true;
+        // document.body.appendChild(DOM.audio);
 
         const protocol = "https:";
         const hostname = "neobte.github.io";
@@ -804,14 +805,14 @@
         DOM.audio.addEventListener("play", () => {
             isPlaying = true;
             // UI
-            updatePlayPauseButton();
+            updatePlayPauseButtonUI();
             if (currentPlaylistItem) currentPlaylistItem.classList.add("is-playing");
         });
 
         DOM.audio.addEventListener("pause", () => {
             isPlaying = false;
             // UI
-            updatePlayPauseButton();
+            updatePlayPauseButtonUI();
             if (currentPlaylistItem) currentPlaylistItem.classList.remove("is-playing");
         });
 
@@ -925,6 +926,8 @@
 
             // UI
             DOM.volumeValue.textContent = DOM.volumeSlider.value;
+
+            updateMuteButtonUI();
         });
 
         /*** Input events ***/
@@ -1055,7 +1058,7 @@
         }
 
         // Update play button
-        function updatePlayPauseButton() {
+        function updatePlayPauseButtonUI() {
             DOM.playButton.title = isPlaying ? "Pausar" : "Reproducir";
             DOM.playButton.setAttribute("aria-label", DOM.playButton.title);
 
@@ -1100,6 +1103,11 @@
             }
         }
 
+        function updateMuteButtonUI() {
+            const isMuted = DOM.muteButton.getAttribute("data-muted");
+            console.log()
+            DOM.muteButton?.querySelector(".volume-xmark-icon").classList
+        }
         /*** Logic ***/
 
         function setVolume(newVolume) {
