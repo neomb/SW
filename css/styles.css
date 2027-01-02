@@ -59,6 +59,10 @@ flex-basis: auto; Parte de su tamaño inicial (auto), calculado según su tamañ
   min-width: 2.5rem;
 }
 
+.min-w-32 {
+  min-width: 2rem;
+}
+
 .text-start {
   text-align: start;
 }
@@ -101,37 +105,4 @@ flex-basis: auto; Parte de su tamaño inicial (auto), calculado según su tamañ
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-.slider {
-  -webkit-appearance: none;
-  width: 100%;
-  background: transparent;
-  height: 24px;
-  display: block;
-  cursor: pointer;
-}
-
-/* Mozilla */
-.slider::-moz-range-track {
-  /* background: linear-gradient(to right, #dc143c, #ff9800);*/
-  background: hsl(0, 0%, 17%);
-  height: 4px;
-  border-radius: .25rem;
-  
-}
-
-.slider::-moz-range-progress {
-  background-color: #9400ff;
-  height: 3px;
-  border-radius: .25rem;
-  border: 1px solid #6822a6;
-}
-
-.slider::-moz-range-thumb {
-  border: 1px solid #6822a6;
-  background: #9400ff;
-
-  width: 3px;
-  height: 10px;
 }

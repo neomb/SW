@@ -8,6 +8,7 @@
     <meta name="keywords"
         content="Audio Player, Music Player, Express Audio, Web Player, Music APP, Reproductor de Música, Reproductor de Audio, Reproductor Web de Audio, Music Web Player, Express Music">
 
+    <link rel="stylesheet" href="css/styles.css">
     <link rel="shortcut icon" href="./images/favicon.png" type="image/png" sizes="16x16 32x32">
     <!-- Preconnect (speed boost) -->
     <link rel="preconnect" href="https://neobte.github.io" crossorigin>
@@ -104,7 +105,7 @@
             align-content: center;
             justify-content: center;
             gap: 1rem;
-            /* margin-bottom: .5rem; */
+            margin-bottom: 1.125rem;
         }
 
         .player-box .button-icon {
@@ -170,6 +171,20 @@
 
             transition: all .2s ease;
             position: relative;
+        }
+
+        .button-icon:not(:disabled):hover {
+            color: var(--primary);
+        }
+
+        .button-icon:active {
+            opacity: .7;
+            transform: scale(1);
+        }
+
+        .button-icon:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
         }
 
         /* Icons */
@@ -370,7 +385,6 @@
             justify-content: center;
             gap: .25rem;
             color: var(--secondary);
-            letter-spacing: .05em;
         }
 
         .footer-made-by svg {
@@ -396,6 +410,10 @@
 </head>
 
 <body>
+
+    <!-- <audio
+        src="https://neobte.github.io/audio-repo/playlists/my_playlist/Justin%20Hurwitz%20-%20Fletcher's%20Song%20In%20Club.m4a"
+        controls></audio> -->
 
     <header class="header">
         <!--<section style="width: 400px;background-color: #010409;border: 1px solid #191f1b;padding: 1rem;border-radius: 1rem;text-align: center;">
@@ -595,6 +613,38 @@
                     </button>
                 </div>
 
+                <!-- Volume control-->
+                <div class="flex items-center gap-8">
+                    <!--mantiene cada barra con su ancho definido-->
+                    <div class="flex-shrink-0 flex items-center justify-center min-w-32">
+
+                        <button id="mute-button" type="button" title="Silenciar" aria-label="Silenciar"
+                            aria-pressed="false" class="button-icon" style="width: 32px;height: 24px;">
+                            <!-- Volume icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
+                                class="volume-icon icon-medium">
+                                <path fill="currentColor"
+                                    d="M176 384L112 384C103.2 384 96 376.8 96 368L96 272C96 263.2 103.2 256 112 256L176 256C184.5 256 192.6 252.6 198.6 246.6L316.7 128.6C317.1 128.2 317.6 128 318.1 128C319.2 128 320 128.9 320 129.9L320 510C320 511.1 319.1 511.9 318.1 511.9C317.6 511.9 317.1 511.7 316.7 511.3L198.6 393.4C192.6 387.4 184.5 384 176 384zM176 224L112 224C85.5 224 64 245.5 64 272L64 368C64 394.5 85.5 416 112 416L176 416L294.1 534.1C300.5 540.5 309.1 544 318.1 544C336.8 544 352 528.8 352 510.1L352 130C352 111.3 336.8 96.1 318.1 96.1C309.1 96.1 300.5 99.7 294.1 106L176 224zM419.2 246.4C413.9 253.5 415.3 263.5 422.4 268.8C438 280.5 448 299.1 448 320C448 340.9 438 359.5 422.4 371.2C415.3 376.5 413.9 386.5 419.2 393.6C424.5 400.7 434.5 402.1 441.6 396.8C464.9 379.3 480 351.4 480 320C480 288.6 464.9 260.7 441.6 243.2C434.5 237.9 424.5 239.3 419.2 246.4zM506.2 171.9C499.4 166.3 489.3 167.2 483.7 174C478.1 180.8 479 190.9 485.8 196.5C521.4 225.9 544 270.3 544 320C544 369.7 521.4 414.1 485.8 443.4C479 449 478 459.1 483.7 465.9C489.4 472.7 499.4 473.7 506.2 468.1C548.8 432.9 576 379.6 576 320C576 260.4 548.8 207.1 506.2 171.9z" />
+                            </svg>
+
+                            <!-- Volume xmark icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
+                                class="volume-xmark-icon icon-medium d-none">
+                                <path fill="currentColor"
+                                    d="M166.6 393.4L284.7 511.4C285.1 511.8 285.6 512 286.1 512C287.2 512 288 511.1 288 510.1L288 130C288 128.9 287.1 128.1 286.1 128.1C285.6 128.1 285.1 128.3 284.7 128.7L166.6 246.6C160.6 252.6 152.5 256 144 256L80 256C71.2 256 64 263.2 64 272L64 368C64 376.8 71.2 384 80 384L144 384C152.5 384 160.6 387.4 166.6 393.4zM80 224L144 224L262.1 105.9C268.5 99.5 277.1 96 286.1 96C304.8 96 320 111.2 320 129.9L320 510C320 528.7 304.8 543.9 286.1 543.9C277.1 543.9 268.5 540.3 262.1 534L144 416L80 416C53.5 416 32 394.5 32 368L32 272C32 245.5 53.5 224 80 224zM404.7 244.7C410.9 238.5 421.1 238.5 427.3 244.7L480 297.4L532.7 244.7C538.9 238.5 549.1 238.5 555.3 244.7C561.5 250.9 561.5 261.1 555.3 267.3L502.6 320L555.3 372.7C561.5 378.9 561.5 389.1 555.3 395.3C549.1 401.5 538.9 401.5 532.7 395.3L480 342.6L427.3 395.3C421.1 401.5 410.9 401.5 404.7 395.3C398.5 389.1 398.5 378.9 404.7 372.7L457.4 320L404.7 267.3C398.5 261.1 398.5 250.9 404.7 244.7z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="flex-auto w-auto">
+                        <input id="volume-slider" class="slider" type="range" min="0" max="100" step="1" value="67">
+                    </div>
+
+                    <div class="flex-shrink-0 tabular-nums flex items-center justify-center min-w-32">
+                        <span id="volume-value" class="fs-14" aria-live="polite">100</span>
+                    </div>
+                </div>
+
                 <!-- Menu button -->
                 <!-- <button id="menu-button" class="button-icon"> -->
                 <!-- Ellipsis vertical -->
@@ -670,7 +720,15 @@
             audioProgressSlider: $("audio-progress-slider"),
             audioCurrentTime: $("audio-current-time"),
             audioDuration: $("audio-duration"),
+            // Volume
+            muteButton: $("mute-button"),
+            volumeSlider: $("volume-slider"),
+            volumeValue: $("volume-value"),
+
         }
+
+        DOM.audio.controls = true;
+        document.body.appendChild(DOM.audio);
 
         const protocol = "https:";
         const hostname = "neobte.github.io";
@@ -687,6 +745,12 @@
         let isPlaying = false;
         let shuffleEnabled = false;
         let currentRepeatMode = "off";
+
+        const DEFAULT_VOLUME = 67; // Volumen por defecto del slider de volumen
+        const RESTORE_DEFAULT_VOLUME = 50; // Volumen por defecto a restaurar cuando el valor del slider sea 0
+
+        let mutedBySlider = false;
+        let currentVolume = DEFAULT_VOLUME;
 
         const repeatModes = {
             off: {
@@ -708,7 +772,11 @@
         });
 
         function init() {
+            // UI
             DOM.audioProgressSlider.value = "0";
+            DOM.volumeSlider.value = DEFAULT_VOLUME;
+            DOM.audio.volume = DEFAULT_VOLUME / 100;
+            DOM.volumeValue.textContent = DEFAULT_VOLUME;
             loadData();
         }
 
@@ -844,6 +912,21 @@
             updateRepeatButtonUI();
         });
 
+        // Click event to mute button
+        DOM.muteButton.addEventListener("click", () => {
+            const volumeValue = Number(DOM.volumeSlider.value);
+            if (volumeValue > 0) {
+                setVolume(0);
+            } else {
+                // Set previous volume or RESTORE_DEFAULT_VOLUME
+                const newVolume = mutedBySlider ? RESTORE_DEFAULT_VOLUME : currentVolume;
+                setVolume(newVolume);
+            }
+
+            // UI
+            DOM.volumeValue.textContent = DOM.volumeSlider.value;
+        });
+
         /*** Input events ***/
 
         // Input event to seek audio progress
@@ -874,6 +957,19 @@
             selectTrack(trackIndex);
 
             playAudio();
+
+        });
+
+        DOM.volumeSlider.addEventListener("input", () => {
+            currentVolume = Number(DOM.volumeSlider.value);
+            mutedBySlider = currentVolume === 0;
+            setVolume(currentVolume);
+
+            // console.log("Volume audio element: " + DOM.audio.volume);
+            // console.log("Volume slider element: " + DOM.volumeSlider.value);
+
+            // UI
+            DOM.volumeValue.textContent = currentVolume;
 
         });
 
@@ -1005,6 +1101,21 @@
         }
 
         /*** Logic ***/
+
+        function setVolume(newVolume) {
+            DOM.volumeSlider.value = newVolume;
+            DOM.audio.volume = newVolume / 100;
+        }
+        // function updateVolume() {
+        //     const volume = DOM.volumeSlider.value;
+        //     setVolume(volume / 100);
+        // }
+
+        // function setVolume(newVolume) {
+        //     console.log("*** setting volume to " + newVolume);
+        //     DOM.audio.volume = newVolume;
+        //     DOM.audio.muted = false;
+        // }
 
         // Seleccionar un track del arrary de tracks
         function selectTrack(trackIndex) {
